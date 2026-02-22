@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NYU LibCal Auto-Booker</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <h1>NYU LibCal Auto-Booker</h1>
+        <p class="subtitle">Set your weekly pod booking once. The bot books 14 days ahead.</p>
+
+        <form id="preferences-form">
+          <label>
+            NetID
+            <input type="text" id="netId" required placeholder="abc123" />
+          </label>
+
+          <label>
+            Password
+            <input type="password" id="password" required placeholder="Your NYU password" />
+          </label>
+
+          <div class="schedule-grid">
+            <label>
+              Preferred Day
+              <select id="preferredDay" required>
+                <option>Sunday</option>
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+                <option>Saturday</option>
+              </select>
+            </label>
+
+            <label>
+              Start Time
+              <input type="time" id="startTime" required />
+            </label>
+
+            <label>
+              Duration (minutes)
+              <select id="duration" required>
+                <option value="30">30</option>
+                <option value="60">60</option>
+                <option value="90">90</option>
+                <option value="120">120</option>
+                <option value="150">150</option>
+                <option value="180">180</option>
+              </select>
+            </label>
+
+            <label>
+              Pod Preference
+              <input type="text" id="podPreference" placeholder="any available or pod id" />
+            </label>
+          </div>
+
+          <div class="buttons">
+            <button type="submit">Save Preferences</button>
+            <button type="button" id="test-login">Test Login + Booking Flow</button>
+          </div>
+        </form>
+
+        <section class="status">
+          <h2>Status</h2>
+          <p id="status-text">No booking attempts yet.</p>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
